@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pluck fixture: resolvers</title>
+    <style>
+      img,
+      video,
+      canvas,
+      .box {
+        width: 160px;
+        height: 110px;
+      }
+      .box {
+        display: inline-block;
+        background-size: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. srcset: the page renders the small candidate. -->
+    <img
+      src="images/set-400.jpg"
+      srcset="images/set-400.jpg 400w, images/jpg-1.jpg 1600w"
+      sizes="160px"
+    />
+
+    <!-- 2. picture: a source meant for wider screens holds the largest file. -->
+    <picture>
+      <source media="(min-width: 4000px)" srcset="images/webp-1.webp" />
+      <source srcset="images/webp-3.webp" />
+      <img src="images/jpg-5.jpg" />
+    </picture>
+
+    <!-- 3. A wrapping link to the full-size file. -->
+    <a href="images/png-1.png"><img src="images/jpg-6.jpg" /></a>
+
+    <!-- 4. A zoom attribute. -->
+    <img src="images/bg-5.png" data-zoom-image="images/jpg-2.jpg" />
+
+    <!-- 5. Lazy images sharing one placeholder. -->
+    <img
+      class="lazy"
+      src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+      data-src="images/webp-2.webp"
+    />
+    <img
+      class="lazy"
+      src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+      data-original="images/png-2.png"
+    />
+
+    <!-- 6. A WordPress thumbnail. -->
+    <img src="wp-content/uploads/photo-300x200.jpg" />
+
+    <!-- 7. The only candidate is missing: keep the page's version. -->
+    <a href="images/missing.jpg"><img src="images/jpg-4.jpg" /></a>
+
+    <!-- 8. The candidate is smaller: keep the page's version. -->
+    <img src="images/png-3.png" data-full="images/jpg-6.jpg" />
+
+    <!-- 9. A link to a web page is not a larger image. -->
+    <a href="gallery.html"><img src="images/bg-1.jpg" /></a>
+
+    <!-- 10. The larger file is on another origin. -->
+    <img id="cross" src="images/bg-2.png" />
+
+    <!-- 11. The full-size file of number 1 is also shown on the page. -->
+    <img src="images/jpg-1.jpg" />
+
+    <!-- 12. A linked CSS background. -->
+    <a href="images/picture.webp"
+      ><div class="box" style="background-image: url('images/bg-3.webp')"></div
+    ></a>
+
+    <!-- 13. A canvas. -->
+    <canvas id="canvas" width="520" height="360"></canvas>
+
+    <!-- 14. A video poster. -->
+    <video poster="images/cross-2.png"></video>
+
+    <!-- 15. A link around two pictures belongs to neither. -->
+    <a href="images/shadow.jpg"
+      ><img src="images/bg-4.jpg" /><img src="images/picture-fallback.jpg"
+    /></a>
+
+    <script>
+      document.getElementById('cross').dataset.hires =
+        `http://127.0.0.1:${location.port}/images/cross-1.jpg`;
+      const context = document.getElementById('canvas').getContext('2d');
+      for (let x = 0; x < 520; x += 8) {
+        context.fillStyle = `hsl(${x} 60% 45%)`;
+        context.fillRect(x, 0, 8, 360);
+      }
+      addEventListener('load', async () => {
+        await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
+        document.body.dataset.ready = 'true';
+      });
+    </script>
+  </body>
+</html>

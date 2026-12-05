@@ -1,0 +1,33 @@
+.chips {
+  flex-shrink: 0;
+  display: flex;
+  gap: var(--space-1-5);
+  /* The extra top space, pulled back by the margin, keeps the focus ring from being clipped. */
+  margin-top: calc(-1 * var(--space-1));
+  padding: var(--space-1) var(--space-4) var(--space-2-5);
+  overflow-x: auto;
+}
+
+.chip {
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.chip-count {
+  font-weight: 500;
+  opacity: 0.75;
+}

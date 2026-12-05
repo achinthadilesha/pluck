@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pluck — Hi-Res Image Downloader for Chrome</title>
+    <meta
+      name="description"
+      content="Pluck finds every image on a page at the highest resolution that exists, not the thumbnail, and saves it as PNG, JPEG or PDF. Everything runs on your computer."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="icon-48.png" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="tokens-dark.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="./" aria-label="Pluck home">
+          <img src="icon-48.png" width="28" height="28" alt="" />
+          <span>Pluck</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Chrome extension</p>
+          <h1 id="hero-title">Pages show thumbnails. Pluck finds the originals.</h1>
+          <p class="lead">
+            Pluck lists every image on a page, looks for the largest version that exists, and saves
+            what you pick as PNG, JPEG or PDF, one by one or all at once.
+          </p>
+          <div class="actions">
+            <!--store--><a class="btn btn-primary" href="{{STORE_URL}}">Add to Chrome</a
+            ><!--/store-->
+            <a class="btn btn-secondary" href="#how">See how it works</a>
+          </div>
+          <p class="note">Runs entirely on your computer. No account, no tracking.</p>
+        </div>
+        <figure class="shot hero-shot">
+          <img
+            src="screenshots/01-gallery.png"
+            width="1280"
+            height="800"
+            alt="The Pluck side panel next to a travel blog. Six photos are selected, each marked HD with its original size of 1800 by 1200 pixels, and a button reads Download 6 as JPEG."
+          />
+        </figure>
+      </section>
+
+      <section id="features" class="section wrap" aria-labelledby="features-title">
+        <h2 id="features-title">Everything the page hides, in one panel</h2>
+        <ul class="cards">
+          <li>
+            <h3>Original resolution first</h3>
+            <p>
+              Pluck checks the biggest <code>srcset</code> size, the full-size file behind a link,
+              lazy-load attributes and the size rules of image CDNs such as WordPress, Shopify,
+              Cloudinary, Unsplash, Pinterest, Wikimedia and more. Upgraded images are marked
+              <span class="badge">HD ↑</span>.
+            </p>
+          </li>
+          <li>
+            <h3>PNG, JPEG or PDF</h3>
+            <p>
+              Choose a format per download. Combine many images into one PDF at full resolution, or
+              save separate files. Large selections can be bundled into a single ZIP.
+            </p>
+          </li>
+          <li>
+            <h3>No silent quality loss</h3>
+            <p>
+              When a file already is the format you chose, Pluck saves the original bytes. JPEGs go
+              into PDFs without being re-encoded.
+            </p>
+          </li>
+          <li>
+            <h3>Hover or right-click</h3>
+            <p>
+              Hover any large image for a quick download button, or right-click and pick “Pluck
+              original as”. Both work with the panel closed.
+            </p>
+          </li>
+          <li>
+            <h3>Your file names</h3>
+            <p>
+              Name files with the site, number, size, original name, alt text or date, with a live
+              preview. Optionally remove location and camera data from JPEG photos.
+            </p>
+          </li>
+          <li>
+            <h3>Private by design</h3>
+            <p>
+              Detection, conversion and saving all happen in your browser. Pluck never uploads your
+              images and has no analytics. <a href="privacy.html">Read the privacy policy</a>.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="how" class="section section-tint" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title">How it works</h2>
+          <ol class="steps">
+            <li>
+              <h3>Open the panel</h3>
+              <p>
+                Click the Pluck icon or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on
+                any page. Images appear as they are found, including lazy-loaded ones.
+              </p>
+            </li>
+            <li>
+              <h3>Pick your images</h3>
+              <p>
+                Filter by type or size, sort, and select. Click a card’s expand button to compare
+                the size on the page with the size you’ll download.
+              </p>
+            </li>
+            <li>
+              <h3>Save</h3>
+              <p>
+                Choose PNG, JPEG or PDF and press download. Files land in
+                <code>Downloads / Pluck / site</code>.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section wrap" aria-labelledby="look-title">
+        <h2 id="look-title">A closer look</h2>
+        <div class="gallery">
+          <figure class="shot">
+            <img
+              src="screenshots/02-export-pdf.png"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="Export options in the Pluck panel with PDF chosen: combine all images in one PDF, fit-to-image page size, file name pattern with a live preview."
+            />
+            <figcaption>Export options: one PDF at full resolution</figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="screenshots/03-detail.png"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="Image detail: shown on the page at 256 by 171 pixels, you will download 1800 by 1200 pixels, 49 times more pixels."
+            />
+            <figcaption>Detail: what the page shows versus what you get</figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="screenshots/04-hover.png"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="A web page with a small Pluck toolbar over one photo showing its original size and PNG, JPEG and PDF buttons."
+            />
+            <figcaption>Hover button on the page</figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="screenshots/05-done.png"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="Done: 12 images saved as a PDF in Downloads, Pluck, with a Show in folder button."
+            />
+            <figcaption>Done: straight to your folder</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="faq" class="section section-tint" aria-labelledby="faq-title">
+        <div class="wrap narrow">
+          <h2 id="faq-title">Questions</h2>
+          <details>
+            <summary>Why does Pluck ask for access to all websites?</summary>
+            <p>
+              It shows the hover download button on images on any site, and it fetches the full-size
+              image files you choose to download, which are usually hosted on other domains. No page
+              content is collected or sent anywhere.
+            </p>
+          </details>
+          <details>
+            <summary>Does it always find a bigger image?</summary>
+            <p>
+              Only when one exists. If a page only has one version, Pluck saves that one and tells
+              you which images had no larger version.
+            </p>
+          </details>
+          <details>
+            <summary>Does Pluck upload or keep my images?</summary>
+            <p>
+              No. Images go from the website that hosts them straight to your Downloads folder.
+              Pluck keeps no history and makes no requests to servers run by its developer.
+            </p>
+          </details>
+          <details>
+            <summary>Which formats can it read?</summary>
+            <p>
+              JPEG, PNG, WebP, AVIF, GIF and SVG, plus CSS background images, inline SVG, canvas and
+              video posters. Animated images keep their first frame when converted.
+            </p>
+          </details>
+          <details>
+            <summary>What are the keyboard shortcuts?</summary>
+            <p>
+              <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> opens the panel. <kbd>Alt</kbd> +
+              <kbd>Shift</kbd> + <kbd>D</kbd> downloads every visible image in your default format.
+              You can change both in Chrome’s shortcut settings.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section wrap cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Get the originals, not the thumbnails</h2>
+        <div class="actions center">
+          <!--store--><a class="btn btn-primary" href="{{STORE_URL}}">Add to Chrome</a><!--/store-->
+          <a class="btn btn-secondary" href="privacy.html">Privacy policy</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <p>© 2026 Pluck contributors. Released under the MIT license.</p>
+        <ul class="nav">
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <!--repo-->
+          <li><a href="{{REPO_URL}}">Source code</a></li>
+          <!--/repo-->
+          <li><a href="mailto:apps@dilesha.com">Contact</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

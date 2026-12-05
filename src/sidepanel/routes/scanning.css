@@ -1,0 +1,8 @@
+.scan-tip {
+  flex-shrink: 0;
+  margin: 0;
+  padding: var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  text-align: center;
+}

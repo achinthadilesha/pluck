@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pluck fixture: gallery</title>
+    <style>
+      img,
+      svg,
+      .box {
+        width: 160px;
+        height: 110px;
+      }
+      .box {
+        display: inline-block;
+        position: relative;
+        background-size: cover;
+      }
+      .pseudo::before,
+      .pseudo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
+      .icon {
+        width: 48px;
+        height: 48px;
+      }
+      #bg1 {
+        background-image: url('images/bg-1.jpg');
+      }
+      #bg2::before {
+        background-image: url('images/bg-2.png');
+      }
+      #bg3::after {
+        background-image: url('images/bg-3.webp');
+      }
+      #bg4 {
+        background-image:
+          linear-gradient(rgb(0 0 0 / 20%), transparent), url('images/bg-4.jpg'),
+          url('images/bg-5.png');
+      }
+      #gradient {
+        background-image: linear-gradient(red, blue);
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      30 images Pluck should list. Dimensions are in scripts/fixtures.mjs.
+      {cross} is replaced with the second origin by the script below.
+    -->
+    <img src="images/jpg-1.jpg" alt="Snow-covered ridge at sunrise" />
+    <img src="images/jpg-2.jpg" />
+    <img src="images/jpg-3.jpg" />
+    <img src="images/jpg-4.jpg" />
+    <img src="images/jpg-5.jpg" />
+    <img src="images/jpg-6.jpg" />
+    <img src="images/png-1.png" />
+    <img src="images/png-2.png" />
+    <img src="images/png-3.png" />
+    <img src="images/png-4.png" class="icon" />
+    <img src="images/webp-1.webp" />
+    <img src="images/webp-2.webp" />
+    <img src="images/webp-3.webp" />
+    <img src="images/anim.gif" />
+    <img src="images/vector-1.svg" />
+    <img src="images/vector-icon.svg" class="icon" />
+
+    <picture>
+      <source srcset="images/picture.webp" type="image/webp" />
+      <img src="images/picture-fallback.jpg" />
+    </picture>
+    <img srcset="images/set-400.jpg 400w, images/set-800.jpg 800w" sizes="160px" />
+
+    <div id="bg1" class="box"></div>
+    <div id="bg2" class="box pseudo"></div>
+    <div id="bg3" class="box pseudo"></div>
+    <div id="bg4" class="box"></div>
+
+    <svg viewBox="0 0 600 400" style="width: 600px; height: 400px" aria-label="Chart">
+      <rect width="600" height="400" fill="#6C5B7B" />
+    </svg>
+    <svg viewBox="0 0 24 24" class="icon">
+      <path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" />
+    </svg>
+
+    <img id="cross1" />
+    <div id="cross2" class="box"></div>
+    <img id="data" />
+    <img id="blob" />
+    <div id="shadow-host"></div>
+
+    <!-- Duplicates: listed once, counted in "Duplicates hidden". -->
+    <img src="images/jpg-1.jpg" />
+    <img src="images/jpg-1.jpg" />
+    <div class="box" style="background-image: url('images/bg-1.jpg')"></div>
+
+    <!-- Never listed. -->
+    <img src="images/pixel.gif" />
+    <img
+      src="data:image/gif;base64,R0lGODlhEAAQAIAAAP///wAAACH5BAAAAAAALAAAAAAQABAAAAIOhI+py+0Po5y02ouzPgUAOw=="
+    />
+    <img src="images/missing.jpg" />
+    <div id="gradient" class="box"></div>
+    <svg style="display: none"><symbol id="sprite" viewBox="0 0 10 10"></symbol></svg>
+
+    <script>
+      const cross = `http://127.0.0.1:${location.port}/images`;
+      document.getElementById('cross1').src = `${cross}/cross-1.jpg`;
+      document.getElementById('cross2').style.backgroundImage = `url("${cross}/cross-2.png")`;
+
+      const shadow = document.getElementById('shadow-host').attachShadow({ mode: 'open' });
+      shadow.innerHTML = '<img src="images/shadow.jpg" style="width: 160px; height: 160px">';
+
+      function draw(width, height) {
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        for (let x = 0; x < width; x += 6) {
+          context.fillStyle = `hsl(${x} 50% 50%)`;
+          context.fillRect(x, 0, 6, height);
+        }
+        return canvas;
+      }
+
+      document.getElementById('data').src = draw(330, 220).toDataURL('image/png');
+      draw(420, 280).toBlob((blob) => {
+        const image = document.getElementById('blob');
+        image.src = URL.createObjectURL(blob);
+      }, 'image/png');
+
+      addEventListener('load', async () => {
+        const images = [...document.images, ...shadow.querySelectorAll('img')];
+        while (!document.getElementById('blob').src) await new Promise(requestAnimationFrame);
+        await Promise.all(images.map((image) => image.decode().catch(() => {})));
+        document.body.dataset.ready = 'true';
+      });
+    </script>
+  </body>
+</html>

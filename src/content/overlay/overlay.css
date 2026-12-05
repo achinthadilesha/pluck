@@ -1,0 +1,84 @@
+.pill,
+.badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  font-family: 'Pluck Inter', var(--font-body);
+  line-height: normal;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0-5);
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+  color: var(--ink);
+}
+
+.dims {
+  padding: 0 var(--space-2) 0 var(--space-1-5);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  height: 32px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.format {
+  padding: 0 var(--space-2-5);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.original {
+  width: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--accent);
+}
+
+.original svg {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.badge[hidden] {
+  display: none;
+}

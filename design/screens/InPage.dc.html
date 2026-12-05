@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pluck — in-page hover and context menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2346F5}a:hover{color:#1A35C2}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #0E1116; border: 1px solid #D5D9DF; border-radius: 12px; overflow: hidden">
+
+<div style="height: 48px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #EEF0F3; border-bottom: 1px solid #D5D9DF">
+<span style="display: flex; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 6px; background: #C5CAD1"></span><span style="width: 11px; height: 11px; border-radius: 6px; background: #C5CAD1"></span><span style="width: 11px; height: 11px; border-radius: 6px; background: #C5CAD1"></span></span>
+<div style="flex: 1; height: 30px; border-radius: 15px; background: #FFFFFF; display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: #4A5260">unsplash.com/s/photos/mountains</div>
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #2346F5; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 6v12m0 0l-5-5m5 5l5-5M8 22h12" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+</div>
+
+<div style="flex: 1; padding: 28px 40px; display: flex; flex-direction: column; gap: 20px; background: #FAFAFA">
+<div style="font-size: 26px; font-weight: 700">Mountain photos</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+
+<div style="position: relative; height: 300px; border-radius: 6px; background: #5B7083; outline: 3px solid #2346F5; outline-offset: 2px">
+<div style="position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 6px 20px rgba(14,17,22,0.22)">
+<span style="padding: 0 8px 0 6px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">5472 × 3648</span>
+<button style="height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: #F4F5F7; font-size: 12px; font-weight: 700; cursor: pointer; color: #0E1116">PNG</button>
+<button style="height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: #F4F5F7; font-size: 12px; font-weight: 700; cursor: pointer; color: #0E1116">JPEG</button>
+<button style="height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: #F4F5F7; font-size: 12px; font-weight: 700; cursor: pointer; color: #0E1116">PDF</button>
+<button aria-label="Download original" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: #2346F5; display: grid; place-items: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg></button>
+</div>
+<span style="position: absolute; bottom: 12px; left: 12px; height: 24px; padding: 0 8px; border-radius: 6px; background: #0E1116; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center">HD ↑ original available</span>
+</div>
+
+<div style="height: 300px; border-radius: 6px; background: #8A6E5A"></div>
+
+<div style="position: relative; height: 300px; border-radius: 6px; background: #3F5E4A">
+<div role="menu" aria-label="Context menu" style="position: absolute; top: 70px; left: 10px; width: 228px; padding: 6px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 10px 30px rgba(14,17,22,0.25); font-size: 13px; z-index: 2">
+<div style="padding: 8px 10px; color: #4A5260">Open image in new tab</div>
+<div style="padding: 8px 10px; color: #4A5260">Save image as…</div>
+<div style="padding: 8px 10px; color: #4A5260">Copy image</div>
+<div style="height: 1px; background: #EBEDF0; margin: 4px 0"></div>
+<div style="padding: 8px 10px; border-radius: 6px; background: #EAEEFF; color: #1A35C2; font-weight: 600; display: flex; justify-content: space-between">Pluck original as<span aria-hidden="true">›</span></div>
+</div>
+<div role="menu" aria-label="Pluck submenu" style="position: absolute; top: 190px; left: 230px; width: 132px; padding: 6px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 10px 30px rgba(14,17,22,0.25); font-size: 13px; z-index: 3">
+<div style="padding: 8px 10px; font-weight: 600; border-radius: 6px; background: #F4F5F7">PNG</div>
+<div style="padding: 8px 10px; font-weight: 600">JPEG</div>
+<div style="padding: 8px 10px; font-weight: 600">PDF</div>
+<div style="height: 1px; background: #EBEDF0; margin: 4px 0"></div>
+<div style="padding: 8px 10px; color: #4A5260">Open in Pluck panel</div>
+</div>
+</div>
+
+<div style="height: 200px; border-radius: 6px; background: #6C5B7B"></div>
+<div style="height: 200px; border-radius: 6px; background: #2F4858"></div>
+<div style="height: 200px; border-radius: 6px; background: #9C7A54"></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

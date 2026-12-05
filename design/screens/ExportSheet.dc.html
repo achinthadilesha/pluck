@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pluck — export options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2346F5}a:hover{color:#1A35C2}
+button,input,select{font-family:inherit}
+input[type=range]{accent-color:#2346F5}
+</style>
+</helmet>
+<div style="width: 400px; height: 860px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #0E1116; border-left: 1px solid #E1E4E8">
+
+<header style="height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 12px 0 6px; border-bottom: 1px solid #EBEDF0">
+<a href="Main.dc.html" aria-label="Back to gallery" style="width: 44px; height: 44px; display: grid; place-items: center; color: #0E1116; border-radius: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; flex: 1">Export options</span>
+<span style="font-size: 12px; font-weight: 600; color: #4A5260">3 images · 16.1 MB</span>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 20px">
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #4A5260">Format</h2>
+<div role="radiogroup" aria-label="Format" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{formats}}" as="f" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{f.on}}" onClick="{{f.pick}}" style="text-align: left; padding: 10px; border-radius: 12px; cursor: pointer; border: 2px solid {{f.border}}; background: {{f.bg}}; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: #0E1116">{{f.label}}</span>
+<span style="font-size: 11px; line-height: 1.35; color: #4A5260">{{f.hint}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{isJpeg}}" hint-placeholder-val="{{false}}">
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #F4F5F7; border-radius: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><label for="q" style="font-size: 13px; font-weight: 600">Quality</label><span style="font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">92%</span></div>
+<input id="q" type="range" min="60" max="100" value="92" style="width: 100%; margin: 0">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #4A5260"><span>Smaller file</span><span>≈ 9.8 MB total</span><span>Best detail</span></div>
+<label style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600">Fill transparent areas with
+<select style="height: 34px; border: 1px solid #E1E4E8; border-radius: 8px; padding: 0 8px; font: inherit; font-weight: 600; background: #FFFFFF"><option>White</option><option>Black</option></select></label>
+</section>
+</sc-if>
+
+<sc-if value="{{isPng}}" hint-placeholder-val="{{false}}">
+<section style="padding: 14px; background: #F4F5F7; border-radius: 12px; font-size: 13px; line-height: 1.5; color: #4A5260">Lossless, keeps transparency. Files already in PNG are saved as-is — no re-encoding, no quality loss.</section>
+</sc-if>
+
+<sc-if value="{{isPdf}}" hint-placeholder-val="{{true}}">
+<section style="display: flex; flex-direction: column; gap: 14px; padding: 14px; background: #F4F5F7; border-radius: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 600">Combine</span>
+<div role="radiogroup" aria-label="PDF combine" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #E6E8EC; border-radius: 10px">
+<sc-for list="{{combine}}" as="c" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{c.on}}" onClick="{{c.pick}}" style="height: 34px; border: 0; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Page size
+<select style="height: 36px; border: 1px solid #E1E4E8; border-radius: 8px; padding: 0 8px; font: inherit; font-weight: 500; background: #FFFFFF"><option>Fit to image</option><option>A4</option><option>Letter</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Margins
+<select style="height: 36px; border: 1px solid #E1E4E8; border-radius: 8px; padding: 0 8px; font: inherit; font-weight: 500; background: #FFFFFF"><option>None</option><option>Small</option><option>Normal</option></select></label>
+</div>
+<span style="font-size: 12px; color: #4A5260">Images are embedded at full resolution — no downscaling.</span>
+</section>
+</sc-if>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #4A5260">Save as</h2>
+<div role="radiogroup" aria-label="Save as" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{delivery}}" as="d" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{d.on}}" onClick="{{d.pick}}" style="height: 48px; border-radius: 12px; cursor: pointer; border: 2px solid {{d.border}}; background: {{d.bg}}; font-size: 13px; font-weight: 700; color: #0E1116">{{d.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<label for="fn" style="font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #4A5260">File name</label>
+<input id="fn" value="{site}-{index}-{width}x{height}" style="height: 40px; border: 1px solid #E1E4E8; border-radius: 10px; padding: 0 12px; font-size: 13px; font-family: ui-monospace, Menlo, monospace; color: #0E1116">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #EAEEFF; color: #1A35C2">{site}</span>
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #EAEEFF; color: #1A35C2">{index}</span>
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #EAEEFF; color: #1A35C2">{original}</span>
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #EAEEFF; color: #1A35C2">{alt}</span>
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #EAEEFF; color: #1A35C2">{date}</span>
+</div>
+<span style="font-size: 12px; color: #4A5260">Preview: <b style="color: #0E1116; font-weight: 600">Downloads/Pluck/unsplash-01-5472x3648.{{ext}}</b></span>
+</section>
+
+<section style="display: flex; flex-direction: column; border: 1px solid #EBEDF0; border-radius: 12px">
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #EBEDF0">Keep original if format already matches<input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #2346F5"></label>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: 13px; font-weight: 600">Remove location &amp; camera data<input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #2346F5"></label>
+</section>
+</div>
+
+<footer style="flex-shrink: 0; border-top: 1px solid #E1E4E8; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px">
+<button style="height: 48px; border: 0; border-radius: 12px; background: #2346F5; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer">{{cta}}</button>
+<label style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #4A5260"><input type="checkbox" style="accent-color: #2346F5">Remember these settings</label>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":400,"height":860}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { format: 'PDF', combine: 'one', delivery: 'files' }; }
+  renderVals() {
+    const A = '#2346F5';
+    const hints = { PNG: 'Lossless, keeps transparency', JPEG: 'Smallest files, adjustable', PDF: 'Share or print in one file' };
+    const formats = ['PNG', 'JPEG', 'PDF'].map((f) => { const on = this.state.format === f; return { label: f, hint: hints[f], on, border: on ? A : '#E1E4E8', bg: on ? '#F3F5FF' : '#FFFFFF', pick: () => this.setState({ format: f }) }; });
+    const combine = [['one', 'All in one PDF'], ['each', 'One PDF per image']].map(([k, l]) => { const on = this.state.combine === k; return { label: l, on, bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#0E1116' : '#4A5260', pick: () => this.setState({ combine: k }) }; });
+    const delivery = [['files', 'Separate files'], ['zip', 'One .zip']].map(([k, l]) => { const on = this.state.delivery === k; return { label: l, on, border: on ? A : '#E1E4E8', bg: on ? '#F3F5FF' : '#FFFFFF', pick: () => this.setState({ delivery: k }) }; });
+    const f = this.state.format;
+    const ext = f === 'PNG' ? 'png' : f === 'JPEG' ? 'jpg' : 'pdf';
+    const cta = f === 'PDF' ? (this.state.combine === 'one' ? 'Save 3 images as 1 PDF' : 'Save 3 PDFs') : `Download 3 as ${f}`;
+    return { formats, combine, delivery, ext, cta, isPdf: f === 'PDF', isJpeg: f === 'JPEG', isPng: f === 'PNG' };
+  }
+}
+</script>
+</body>
+</html>

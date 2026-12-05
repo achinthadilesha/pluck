@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pluck fixture: twelve mixed formats</title>
+    <style>
+      img {
+        width: 160px;
+        height: 110px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- In page order, as the PDF test expects them. -->
+    <img src="images/jpg-1.jpg" />
+    <img src="images/jpg-2.jpg" />
+    <img src="images/exif.jpg" />
+    <img src="images/png-1.png" />
+    <img src="images/transparent.png" />
+    <img src="images/webp-1.webp" />
+    <img src="images/webp-2.webp" />
+    <img src="images/vector-1.svg" />
+    <img src="images/frames.gif" />
+    <img src="images/bg-1.jpg" />
+    <img src="images/png-2.png" />
+    <img src="images/webp-3.webp" />
+    <script>
+      addEventListener('load', () => (document.body.dataset.ready = 'true'));
+    </script>
+  </body>
+</html>

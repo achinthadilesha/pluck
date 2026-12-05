@@ -1,0 +1,225 @@
+.step-button {
+  width: var(--target-min);
+  height: var(--target-min);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.step-button:disabled {
+  color: var(--border-strong);
+  cursor: default;
+}
+
+.detail-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.detail-body > * {
+  flex-shrink: 0;
+}
+
+.zoom {
+  position: relative;
+}
+
+.zoom-frame {
+  height: 245px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-preview);
+  background: var(--surface);
+}
+
+.zoom-image {
+  max-width: 100%;
+  max-height: 245px;
+  object-fit: contain;
+}
+
+.zoom-actual {
+  display: block;
+  overflow: auto;
+}
+
+.zoom-actual .zoom-image {
+  display: block;
+  max-width: none;
+  max-height: none;
+}
+
+.zoom-button {
+  position: absolute;
+  right: var(--space-2-5);
+  bottom: var(--space-2-5);
+  height: 26px;
+  padding: 0 var(--space-2-5);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--overlay-ink);
+  color: var(--bg);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.comparison {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3-5);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-preview);
+  background: var(--accent-tint);
+}
+
+.comparison-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+}
+
+.comparison-row svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.comparison-side {
+  flex: 1;
+}
+
+.shown-label {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.shown-size {
+  margin-top: var(--space-0-5);
+  font-size: var(--fs-button);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.download-label {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.download-size {
+  margin-top: 1px;
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+
+.comparison-summary {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: var(--space-2-5) var(--space-3);
+  margin: 0;
+  font-size: var(--fs-body);
+}
+
+.facts dt {
+  color: var(--ink-2);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.facts .fact-strong {
+  font-weight: 600;
+}
+
+.facts .fact-source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.fact-url {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-url {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.copy-url .icon-check {
+  stroke: var(--success);
+}
+
+.detail-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.detail-action {
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detail-footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.detail-download {
+  height: var(--target-primary);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--accent);
+  color: var(--bg);
+  font-size: var(--fs-button);
+  font-weight: 700;
+  cursor: pointer;
+}

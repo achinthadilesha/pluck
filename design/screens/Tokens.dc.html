@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pluck — tokens and components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2346F5}a:hover{color:#1A35C2}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1200px; height: 980px; box-sizing: border-box; padding: 48px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #0E1116; display: flex; flex-direction: column; gap: 32px">
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Pluck · tokens &amp; components</div><div style="font-size: 14px; color: #4A5260; margin-top: 4px">Source of truth for the build. Every value maps 1:1 to a CSS variable in tokens.css.</div></div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #4A5260">Color</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="12">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 48px; border-radius: 10px; background: {{c.hex}}; border: 1px solid #E1E4E8"></div><div style="font-size: 12px; font-weight: 600">{{c.name}}</div><div style="font-size: 11px; color: #4A5260; font-family: ui-monospace, Menlo, monospace">{{c.hex}}</div></div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #4A5260">Type</h2>
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #EBEDF0; padding-bottom: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Display 24 / 700</span><span style="font-size: 11px; color: #4A5260">Space Grotesk</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #EBEDF0; padding-bottom: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">Title 18 / 700</span><span style="font-size: 11px; color: #4A5260">Space Grotesk</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #EBEDF0; padding-bottom: 8px"><span style="font-size: 15px; font-weight: 700">Button 15 / 700</span><span style="font-size: 11px; color: #4A5260">Inter</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #EBEDF0; padding-bottom: 8px"><span style="font-size: 13px; font-weight: 600">Body strong 13 / 600</span><span style="font-size: 11px; color: #4A5260">Inter</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #EBEDF0; padding-bottom: 8px"><span style="font-size: 13px">Body 13 / 400</span><span style="font-size: 11px; color: #4A5260">Inter</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: 11px; font-weight: 600; color: #4A5260">Caption 11 / 600 · tabular numbers for sizes</span><span style="font-size: 11px; color: #4A5260">Inter</span></div>
+<div style="font-size: 12px; color: #4A5260; margin-top: 4px">Spacing 4 · 8 · 12 · 16 · 20 · 24 &nbsp;·&nbsp; Radius 6 · 8 · 12 · 16 &nbsp;·&nbsp; Min target 40 px (primary 48)</div>
+</section>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #4A5260">Components</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid #EBEDF0; border-radius: 16px">
+<span style="font-size: 12px; font-weight: 600; color: #4A5260">Button · primary / secondary</span>
+<button style="height: 48px; border: 0; border-radius: 12px; background: #2346F5; color: #FFFFFF; font-size: 15px; font-weight: 700">Download 12 as JPEG</button>
+<button style="height: 48px; border: 1px solid #E1E4E8; background: #FFFFFF; border-radius: 12px; font-size: 15px; font-weight: 700; color: #0E1116">Back to gallery</button>
+<button disabled style="height: 48px; border: 0; border-radius: 12px; background: #EBEDF0; color: #6B7280; font-size: 15px; font-weight: 700">Select images to download</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid #EBEDF0; border-radius: 16px">
+<span style="font-size: 12px; font-weight: 600; color: #4A5260">Format switch · chips · badges</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #F4F5F7; border-radius: 12px"><span style="height: 36px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(14,17,22,0.15); font-size: 13px; font-weight: 700; display: grid; place-items: center">PNG</span><span style="height: 36px; font-size: 13px; font-weight: 700; color: #4A5260; display: grid; place-items: center">JPEG</span><span style="height: 36px; font-size: 13px; font-weight: 700; color: #4A5260; display: grid; place-items: center">PDF</span></div>
+<div style="display: flex; gap: 6px"><span style="height: 32px; padding: 0 12px; border-radius: 16px; background: #0E1116; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center">All 86</span><span style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #E1E4E8; font-size: 13px; font-weight: 600; display: flex; align-items: center">PNG 12</span></div>
+<div style="display: flex; gap: 6px; align-items: center"><span style="height: 20px; padding: 0 7px; border-radius: 6px; background: #0E1116; color: #FFFFFF; font-size: 10px; font-weight: 700; display: flex; align-items: center">HD ↑</span><span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #EAEEFF; color: #1A35C2">{site}</span><span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: #FFF6E8; color: #7A3E04">No larger version</span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid #EBEDF0; border-radius: 16px">
+<span style="font-size: 12px; font-weight: 600; color: #4A5260">Image card · default / selected</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="border-radius: 12px; overflow: hidden; border: 2px solid #EBEDF0"><div style="height: 80px; background: #5B7083"></div><div style="padding: 6px 8px"><div style="font-size: 12px; font-weight: 600">5472 × 3648</div><div style="font-size: 11px; color: #4A5260">JPG · 6.8 MB</div></div></div>
+<div style="border-radius: 12px; overflow: hidden; border: 2px solid #2346F5"><div style="height: 80px; background: #8A6E5A"></div><div style="padding: 6px 8px"><div style="font-size: 12px; font-weight: 600">4000 × 6000</div><div style="font-size: 11px; color: #4A5260">JPG · 5.1 MB</div></div></div>
+</div>
+<span style="font-size: 11px; color: #4A5260; line-height: 1.5">Selected = 2 px accent ring + filled check. Never color alone: the check carries state.</span>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const colors = [
+      ['Accent', '#2346F5'], ['Accent strong', '#1A35C2'], ['Accent soft', '#EAEEFF'], ['Ink', '#0E1116'],
+      ['Ink 2', '#4A5260'], ['Ink 3', '#6B7280'], ['Border', '#E1E4E8'], ['Divider', '#EBEDF0'],
+      ['Surface', '#F4F5F7'], ['Background', '#FFFFFF'], ['Success', '#0E8A4F'], ['Warning text', '#7A3E04']
+    ].map(([name, hex]) => ({ name, hex }));
+    return { colors };
+  }
+}
+</script>
+</body>
+</html>

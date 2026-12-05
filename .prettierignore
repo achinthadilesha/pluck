@@ -1,0 +1,13 @@
+node_modules
+dist
+release
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+design
+docs
+.claude
+*.md
+# Design tokens keep the casing used in the design source.
+src/styles/tokens.css

@@ -1,0 +1,31 @@
+.scan-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.scan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2-5);
+  margin: 0;
+  padding: 0 var(--space-4);
+  list-style: none;
+}
+
+.skeleton {
+  height: 150px;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton-1 {
+  background: var(--skeleton-1);
+}
+
+.skeleton-2 {
+  background: var(--skeleton-2);
+}
+
+.skeleton-3 {
+  background: var(--skeleton-3);
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Strict: no connections, fonts or external styles. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Pluck fixture: hover button</title>
+    <style>
+      /* Hostile page styles: none of this may reach the Pluck overlay. */
+      div,
+      span,
+      button {
+        display: none !important;
+        font-size: 40px !important;
+        padding: 30px !important;
+      }
+      pluck-overlay {
+        display: none !important;
+        position: static !important;
+        width: 500px !important;
+        height: 500px !important;
+      }
+      #card,
+      #cover {
+        display: block !important;
+        padding: 0 !important;
+      }
+      #card {
+        position: relative;
+        width: 640px;
+        height: 427px;
+        overflow: hidden;
+      }
+      #cover {
+        position: absolute;
+        inset: 0;
+      }
+      img {
+        display: block;
+        margin: 20px;
+      }
+      #card img {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <img id="large" src="images/jpg-4.jpg" width="640" height="427" data-full="images/jpg-1.jpg" />
+    <img id="small" src="images/jpg-5.jpg" width="150" height="100" />
+    <!-- An overlay on top of the picture, and a parent that clips outlines. -->
+    <div id="card">
+      <img id="covered" src="images/exif.jpg" width="400" height="427" />
+      <div id="cover"></div>
+    </div>
+    <script>
+      addEventListener('load', () => (document.body.dataset.ready = 'true'));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pluck fixture: 200 images</title>
+    <style>
+      img {
+        width: 80px;
+        height: 55px;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const files = ['jpg-3', 'jpg-4', 'jpg-5', 'jpg-6', 'bg-4'];
+      // Distinct addresses, each with a larger version to check, as on a real gallery page.
+      for (let i = 0; i < 200; i++) {
+        const image = new Image();
+        image.src = `images/${files[i % files.length]}.jpg?n=${i}`;
+        image.dataset.full = `images/jpg-1.jpg?n=${i}`;
+        document.body.append(image);
+      }
+      addEventListener('load', () => (document.body.dataset.ready = 'true'));
+    </script>
+  </body>
+</html>

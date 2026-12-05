@@ -1,0 +1,29 @@
+.format-switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.format-option {
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-seg);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.format-option[aria-checked='true'] {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-seg);
+}
+
+.format-option[aria-checked='true']:focus-visible {
+  box-shadow: var(--focus-ring);
+}

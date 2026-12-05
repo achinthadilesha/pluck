@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pluck fixture: slow downloads</title>
+  </head>
+  <body>
+    <!-- Two that save at once, and four whose files take seconds to arrive. -->
+    <img src="images/jpg-1.jpg" width="160" />
+    <img src="images/jpg-2.jpg" width="160" />
+    <img src="images/jpg-5.jpg" data-full="images/jpg-3.jpg?delay=4000" width="160" />
+    <img src="images/jpg-5.jpg" data-full="images/jpg-4.jpg?delay=4000" width="160" />
+    <img src="images/jpg-5.jpg" data-full="images/bg-1.jpg?delay=4000" width="160" />
+    <img src="images/jpg-5.jpg" data-full="images/bg-4.jpg?delay=4000" width="160" />
+    <script>
+      addEventListener('load', () => (document.body.dataset.ready = 'true'));
+    </script>
+  </body>
+</html>

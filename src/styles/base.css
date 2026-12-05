@@ -1,0 +1,35 @@
+/*
+ * No global border-box reset: the design mockups use the browser's default box sizing,
+ * so their sizes translate 1:1. Set box-sizing per element where a mockup does.
+ */
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.icon-check {
+  stroke: var(--bg);
+}
+
+.logo-tile {
+  fill: var(--accent);
+}
+
+.logo-glyph {
+  stroke: var(--bg);
+}

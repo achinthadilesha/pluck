@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pluck fixture: slow scan</title>
+  </head>
+  <body>
+    <img src="images/jpg-1.jpg" width="160" />
+    <img src="images/png-1.png" width="160" />
+    <!-- Its larger version answers slowly, which holds the scan open. -->
+    <img src="images/jpg-5.jpg" data-full="images/jpg-2.jpg?delay=3000" width="160" />
+    <script>
+      addEventListener('load', () => (document.body.dataset.ready = 'true'));
+    </script>
+  </body>
+</html>

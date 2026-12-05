@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pluck — options page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2346F5}a:hover{color:#1A35C2}
+button,input,select{font-family:inherit}
+input[type=checkbox],input[type=range]{accent-color:#2346F5}
+</style>
+</helmet>
+<div style="min-height: 1580px; box-sizing: border-box; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1116; padding: 32px 24px 48px">
+<div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2346F5"></rect><path d="M14 7v10m0 0l-4-4m4 4l4-4M9 21h10" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Pluck settings</div><div style="font-size: 13px; color: #4A5260">Changes save automatically</div></div>
+</div>
+<span style="font-size: 12px; font-weight: 600; color: #4A5260; padding: 6px 10px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E1E4E8">Version 1.0.0</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="Settings sections" style="flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 2px">
+<a href="#finding" style="padding: 10px 12px; border-radius: 10px; background: #FFFFFF; font-size: 14px; font-weight: 600; color: #0E1116; text-decoration: none; border: 1px solid #E1E4E8">Finding images</a>
+<a href="#export" style="padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: #4A5260; text-decoration: none">Export defaults</a>
+<a href="#onpage" style="padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: #4A5260; text-decoration: none">On the page</a>
+<a href="#shortcuts" style="padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: #4A5260; text-decoration: none">Shortcuts</a>
+<a href="#privacy" style="padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: #4A5260; text-decoration: none">Privacy</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section id="finding" style="background: #FFFFFF; border: 1px solid #E1E4E8; border-radius: 16px; overflow: hidden">
+<h2 style="margin: 0; padding: 18px 20px 4px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Finding images</h2>
+<p style="margin: 0; padding: 0 20px 12px; font-size: 13px; color: #4A5260">How hard Pluck looks for the biggest version of every image.</p>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span><span style="display: block; font-size: 14px; font-weight: 600">Always get the original resolution</span><span style="display: block; font-size: 13px; color: #4A5260; margin-top: 2px">Checks srcset, linked full-size files and known CDN size parameters</span></span><input type="checkbox" checked style="width: 22px; height: 22px; flex-shrink: 0"></label>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span><span style="display: block; font-size: 14px; font-weight: 600">Include CSS background images</span><span style="display: block; font-size: 13px; color: #4A5260; margin-top: 2px">Hero banners and cards often hide their images here</span></span><input type="checkbox" checked style="width: 22px; height: 22px; flex-shrink: 0"></label>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span><span style="display: block; font-size: 14px; font-weight: 600">Include icons and SVGs</span></span><input type="checkbox" style="width: 22px; height: 22px; flex-shrink: 0"></label>
+<label style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span style="font-size: 14px; font-weight: 600">Hide images smaller than</span><select style="height: 40px; min-width: 160px; border: 1px solid #E1E4E8; border-radius: 10px; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option>300 px</option><option>100 px</option><option>500 px</option><option>Show all</option></select></label>
+</section>
+
+<section id="export" style="background: #FFFFFF; border: 1px solid #E1E4E8; border-radius: 16px; overflow: hidden">
+<h2 style="margin: 0; padding: 18px 20px 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Export defaults</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span style="font-size: 14px; font-weight: 600">Default format</span>
+<div role="radiogroup" aria-label="Default format" style="display: flex; gap: 4px; padding: 4px; background: #F4F5F7; border-radius: 12px"><button role="radio" aria-checked="false" style="height: 36px; padding: 0 18px; border: 0; border-radius: 9px; background: transparent; font-size: 13px; font-weight: 700; color: #4A5260">PNG</button><button role="radio" aria-checked="true" style="height: 36px; padding: 0 18px; border: 0; border-radius: 9px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(14,17,22,0.15); font-size: 13px; font-weight: 700; color: #0E1116">JPEG</button><button role="radio" aria-checked="false" style="height: 36px; padding: 0 18px; border: 0; border-radius: 9px; background: transparent; font-size: 13px; font-weight: 700; color: #4A5260">PDF</button></div></div>
+<label style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span style="font-size: 14px; font-weight: 600">JPEG quality</span><span style="display: flex; align-items: center; gap: 12px; min-width: 240px"><input type="range" min="60" max="100" value="92" style="flex: 1"><b style="font-size: 14px; font-variant-numeric: tabular-nums">92%</b></span></label>
+<label style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span style="font-size: 14px; font-weight: 600">PDF page size</span><select style="height: 40px; min-width: 160px; border: 1px solid #E1E4E8; border-radius: 10px; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option>Fit to image</option><option>A4</option><option>Letter</option></select></label>
+<label style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span style="font-size: 14px; font-weight: 600">File name pattern</span><input value="{site}-{index}-{width}x{height}" style="height: 40px; min-width: 280px; border: 1px solid #E1E4E8; border-radius: 10px; padding: 0 12px; font-size: 13px; font-family: ui-monospace, Menlo, monospace"></label>
+<label style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span style="font-size: 14px; font-weight: 600">Save into</span><input value="Downloads/Pluck/{site}" style="height: 40px; min-width: 280px; border: 1px solid #E1E4E8; border-radius: 10px; padding: 0 12px; font-size: 13px; font-family: ui-monospace, Menlo, monospace"></label>
+<label style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span style="font-size: 14px; font-weight: 600">Bundle into a .zip when saving more than</span><select style="height: 40px; min-width: 160px; border: 1px solid #E1E4E8; border-radius: 10px; padding: 0 10px; font: inherit; font-weight: 600; background: #FFFFFF"><option>20 images</option><option>10 images</option><option>Never</option></select></label>
+</section>
+
+<section id="onpage" style="background: #FFFFFF; border: 1px solid #E1E4E8; border-radius: 16px; overflow: hidden">
+<h2 style="margin: 0; padding: 18px 20px 12px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">On the page</h2>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span><span style="display: block; font-size: 14px; font-weight: 600">Show download button when hovering an image</span><span style="display: block; font-size: 13px; color: #4A5260; margin-top: 2px">Appears on images larger than 200 px</span></span><input type="checkbox" checked style="width: 22px; height: 22px; flex-shrink: 0"></label>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-top: 1px solid #EBEDF0"><span style="font-size: 14px; font-weight: 600">Add “Pluck original as” to the right-click menu</span><input type="checkbox" checked style="width: 22px; height: 22px; flex-shrink: 0"></label>
+</section>
+
+<section id="shortcuts" style="background: #FFFFFF; border: 1px solid #E1E4E8; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Shortcuts</h2>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Open Pluck panel</span><kbd style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F4F5F7; border: 1px solid #E1E4E8">Alt + Shift + P</kbd></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Download all visible in default format</span><kbd style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F4F5F7; border: 1px solid #E1E4E8">Alt + Shift + D</kbd></div>
+<button style="align-self: flex-start; height: 40px; padding: 0 14px; border: 1px solid #E1E4E8; border-radius: 10px; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #1A35C2; cursor: pointer">Change shortcuts</button>
+</section>
+
+<section id="privacy" style="background: #FFFFFF; border: 1px solid #E1E4E8; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Privacy</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A5260">Everything happens on your computer. Pluck never uploads your images, keeps no history and has no analytics.</p>
+</section>
+</main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1580}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+.gallery-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.gallery-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.gallery-scroll::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-md);
+  background: var(--scrollbar-thumb);
+}
+
+.gallery-note {
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.gallery-note:empty {
+  padding: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2-5);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  list-style: none;
+}

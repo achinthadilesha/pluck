@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy — Pluck</title>
+    <meta
+      name="description"
+      content="Pluck does not collect, store or transmit any personal data. Everything happens locally in your browser."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="icon-48.png" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="tokens-dark.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="./" aria-label="Pluck home">
+          <img src="icon-48.png" width="28" height="28" alt="" />
+          <span>Pluck</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav">
+            <li><a href="./#features">Features</a></li>
+            <li><a href="./#how">How it works</a></li>
+            <li><a href="./#faq">FAQ</a></li>
+            <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap narrow prose">
+      <h1>Pluck privacy policy</h1>
+      <p class="meta">Effective December 2, 2026</p>
+
+      <p class="lead">
+        Pluck does not collect, store or transmit any personal data. All image detection, conversion
+        and downloading happens locally in your browser. Image files are fetched directly from the
+        websites that host them and saved to your device. Your settings are stored with Chrome’s
+        sync storage under your own Google account. Pluck contains no analytics or tracking and
+        makes no requests to servers operated by the developer.
+      </p>
+
+      <h2>What Pluck does with data</h2>
+      <ul>
+        <li>
+          <strong>Page content.</strong> When you open Pluck, or hover an image, it reads the image
+          addresses and sizes on the current page so it can list them. This stays in your browser
+          and is not sent anywhere.
+        </li>
+        <li>
+          <strong>Images.</strong> When you download, Pluck fetches the image file from the website
+          that hosts it, converts it on your computer if you chose another format, and saves it with
+          Chrome’s downloads. If a site only serves an image to logged-in visitors, the request
+          includes that site’s cookies, the same as your browser would send for the image. Images
+          are never uploaded to the developer or any third party.
+        </li>
+        <li>
+          <strong>Clipboard.</strong> “Copy image” and “Copy URL” write to your clipboard only when
+          you press them.
+        </li>
+        <li>
+          <strong>History.</strong> Pluck keeps no list of the pages you visit or the images you
+          save.
+        </li>
+      </ul>
+
+      <h2>What is stored</h2>
+      <ul>
+        <li>
+          <strong>Your settings</strong> (for example default format, JPEG quality, file name
+          pattern, minimum image size) are kept in Chrome’s sync storage. If you are signed in to
+          Chrome with sync on, Google syncs them between your devices under your own account. The
+          developer cannot see them.
+        </li>
+        <li>
+          <strong>Short-lived requests.</strong> When a keyboard shortcut or right-click action
+          needs the side panel, a small request is placed in Chrome’s session storage and removed as
+          soon as the panel reads it. Chrome clears session storage when the browser closes.
+        </li>
+      </ul>
+
+      <h2>Permissions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Permission</th>
+            <th scope="col">Why Pluck needs it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code>sidePanel</code></th>
+            <td>Shows the image gallery next to the page.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>activeTab</code></th>
+            <td>Scans the tab you opened Pluck on.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>scripting</code></th>
+            <td>Injects the image scanner into the current page.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>downloads</code></th>
+            <td>Saves the images you select.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>contextMenus</code></th>
+            <td>Adds “Pluck original as” to the right-click menu on images.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>storage</code></th>
+            <td>Remembers your settings.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>offscreen</code></th>
+            <td>Converts images to PNG, JPEG or PDF when the side panel is closed.</td>
+          </tr>
+          <tr>
+            <th scope="row">All websites</th>
+            <td>
+              Shows the hover download button on images on any site, and fetches the full-size image
+              files you chose to download, which are usually hosted on other domains. No page
+              content is collected or sent anywhere.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Third parties and remote code</h2>
+      <p>
+        Pluck has no analytics, advertising or tracking, shares nothing with third parties, and does
+        not load or run remote code. Its fonts are included in the extension; nothing is loaded from
+        a font service. This website does not use cookies or analytics either.
+      </p>
+
+      <h2>Children</h2>
+      <p>Pluck collects no personal data from anyone, including children.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If this policy changes, the new version will be published on this page with a new effective
+        date.
+      </p>
+
+      <h2>Contact</h2>
+      <p>Questions about privacy: <a href="mailto:apps@dilesha.com">apps@dilesha.com</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <p>© 2026 Pluck contributors. Released under the MIT license.</p>
+        <ul class="nav">
+          <li><a href="./">Home</a></li>
+          <!--repo-->
+          <li><a href="{{REPO_URL}}">Source code</a></li>
+          <!--/repo-->
+          <li><a href="mailto:apps@dilesha.com">Contact</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

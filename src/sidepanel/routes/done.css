@@ -1,0 +1,71 @@
+.done {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Centers the content, but lets a long list of notices scroll from its start. */
+  justify-content: safe center;
+  gap: var(--space-3-5);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.done-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.done-icon .icon-check {
+  stroke: var(--success);
+  stroke-width: 2.6;
+}
+
+.done-icon-failed {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.done-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 700;
+}
+
+.done-summary {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.done-folder {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.done-notices {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-1-5) 0 0;
+  padding: var(--space-3) var(--space-3-5);
+  border-radius: var(--radius-lg);
+  background: var(--warning-soft);
+  color: var(--warning-text);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  list-style: none;
+  text-align: left;
+}

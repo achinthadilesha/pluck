@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pluck fixture: downloads</title>
+    <style>
+      img {
+        width: 160px;
+        height: 110px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- In page order, as the tests number them. -->
+    <img src="images/exif.jpg" alt="Harbour: dawn/dusk?" />
+    <img src="images/transparent.png" />
+    <img src="images/webp-2.webp" />
+    <img src="images/vector-1.svg" />
+    <img src="images/frames.gif" />
+    <!-- Its larger version does not exist. -->
+    <img src="images/jpg-1.jpg" data-full="images/missing-full.jpg" />
+    <!-- Served only with the page as referrer. -->
+    <img src="protected/jpg-3.jpg" />
+    <!-- The same, on another origin: Pluck cannot download it at all. -->
+    <img id="guarded" />
+
+    <script>
+      document.getElementById('guarded').src =
+        `http://127.0.0.1:${location.port}/protected/png-2.png`;
+      addEventListener('load', async () => {
+        await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
+        document.body.dataset.ready = 'true';
+      });
+    </script>
+  </body>
+</html>

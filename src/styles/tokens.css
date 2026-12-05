@@ -1,0 +1,111 @@
+/* Pluck design tokens. Source: design/screens/Tokens.dc.html */
+:root {
+  /* Color */
+  --accent: #C2410C;
+  --accent-strong: #9A3412;
+  --accent-soft: #FFEDD5;
+  --accent-tint: #FFF7ED;
+  --accent-border: #FED7AA;
+  --ink: #0E1116;
+  --ink-2: #4A5260;
+  --ink-3: #6B7280;
+  --border: #E1E4E8;
+  --border-strong: #B8BEC7;
+  --divider: #EBEDF0;
+  --surface: #F4F5F7;
+  --bg: #FFFFFF;
+  --bg-subtle: #FAFBFC;
+  --success: #0E8A4F;
+  /* Text on white: --success is 4.4:1, just under the 4.5:1 minimum. */
+  --success-text: #0D8049;
+  --success-soft: #E6F4EC;
+  --warning-text: #7A3E04;
+  --warning-soft: #FFF6E8;
+  --overlay-ink: rgba(14, 17, 22, 0.78);
+  --overlay-light: rgba(255, 255, 255, 0.92);
+  --check-idle: rgba(14, 17, 22, 0.25);
+  --scrollbar-thumb: #D5D9DF;
+  --skeleton-1: #EEF0F3;
+  --skeleton-2: #F3F4F6;
+  --skeleton-3: #F7F8F9;
+  --divider-soft: #F1F2F4;
+  --segment-track: #E6E8EC;
+
+  /* Type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+  --fs-display: 24px;
+  --fs-title: 18px;
+  --fs-button: 15px;
+  --fs-body: 13px;
+  --fs-small: 12px;
+  --fs-caption: 11px;
+  --fs-heading: 20px;
+  --fs-wordmark: 19px;
+  --fs-badge: 10px;
+  --fs-counter: 28px;
+  --fs-counter-total: 16px;
+  --fs-format: 16px;
+  --fs-title-sm: 14px;
+  --fs-page-title: 26px;
+  --fs-root: 16px;
+
+  /* Space */
+  --space-0-5: 2px;
+  --space-0-75: 3px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-1-75: 7px;
+  --space-2: 8px;
+  --space-2-25: 9px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radius */
+  --radius-2xs: 2px;
+  --radius-bar: 3px;
+  --radius-xs: 4px;
+  --radius-check: 5px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-seg-sm: 7px;
+  --radius-seg: 9px;
+  --radius-control: 10px;
+  --radius-lg: 12px;
+  --radius-preview: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Size */
+  --target-min: 40px;
+  --target-primary: 48px;
+  --header-h: 56px;
+
+  /* Elevation */
+  --shadow-seg: 0 1px 3px rgba(14, 17, 22, 0.15);
+  --shadow-footer: 0 -6px 16px rgba(14, 17, 22, 0.05);
+  --shadow-pop: 0 6px 20px rgba(14, 17, 22, 0.22);
+  --shadow-menu: 0 10px 30px rgba(14, 17, 22, 0.25);
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+*:focus-visible {
+  /* Invisible normally; Windows high-contrast mode draws it in place of the shadow. */
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

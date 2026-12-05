@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pluck fixture: lazy loading</title>
+    <style>
+      img,
+      .box {
+        width: 160px;
+        height: 110px;
+      }
+      .box {
+        display: inline-block;
+        background-size: cover;
+      }
+      .hero {
+        background-image: url('images/png-1.png');
+      }
+      .spacer {
+        height: 3000px;
+      }
+    </style>
+  </head>
+  <body>
+    <img id="first" src="images/jpg-1.jpg" />
+    <img
+      id="lazy"
+      src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+      data-src="images/webp-2.webp"
+    />
+    <div id="later" class="box"></div>
+    <div class="spacer"></div>
+
+    <script>
+      const image = (file) => Object.assign(new Image(), { src: `images/${file}` });
+      const changes = {
+        append: () => document.body.append(image('jpg-2.jpg')),
+        swap: () => (document.getElementById('first').src = 'images/jpg-3.jpg'),
+        restyle: () => document.getElementById('later').classList.add('hero'),
+        // What a lazy loader does once the image is near the viewport.
+        reveal: () => {
+          const lazy = document.getElementById('lazy');
+          lazy.src = lazy.dataset.src;
+        },
+        shadow: () => {
+          const host = document.createElement('div');
+          host.attachShadow({ mode: 'open' });
+          document.body.append(host);
+          setTimeout(() => host.shadowRoot.append(image('png-2.png')), 600);
+        },
+      };
+      addEventListener('scroll', () => document.body.append(image('webp-1.webp')), { once: true });
+      addEventListener('load', () => (document.body.dataset.ready = 'true'));
+    </script>
+  </body>
+</html>

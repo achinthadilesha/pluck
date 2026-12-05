@@ -1,0 +1,46 @@
+/*
+ * Dark theme: swaps color tokens only, following the system setting.
+ * Loaded by the side panel and options page. The in-page hover button and highlight read
+ * tokens.css alone, so they look the same on every website.
+ * `--bg` is also the text color on accent and ink fills, so those fills are light here.
+ */
+:root {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #fb923c;
+    --accent-strong: #fdba74;
+    --accent-soft: #3a1d0b;
+    --accent-tint: #2a170a;
+    --accent-border: #6b3a17;
+    --ink: #e8eaed;
+    --ink-2: #aab2be;
+    --ink-3: #8f98a6;
+    --border: #2b313b;
+    --border-strong: #565f6e;
+    --divider: #222832;
+    --surface: #1a1f27;
+    --bg: #0e1116;
+    --bg-subtle: #131720;
+    --success: #3fd68a;
+    --success-text: #4cdc96;
+    --success-soft: #11291d;
+    --warning-text: #f2b46a;
+    --warning-soft: #2b2010;
+    --overlay-ink: rgba(232, 234, 237, 0.9);
+    --overlay-light: rgba(14, 17, 22, 0.85);
+    --check-idle: rgba(14, 17, 22, 0.45);
+    --scrollbar-thumb: #3a414d;
+    --skeleton-1: #1a1f27;
+    --skeleton-2: #1f2530;
+    --skeleton-3: #252b37;
+    --divider-soft: #1b2028;
+    --segment-track: #232932;
+    --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.6);
+    --shadow-footer: 0 -6px 16px rgba(0, 0, 0, 0.35);
+    --shadow-pop: 0 6px 20px rgba(0, 0, 0, 0.6);
+    --shadow-menu: 0 10px 30px rgba(0, 0, 0, 0.65);
+  }
+}
