@@ -43,9 +43,11 @@ describe('dark theme tokens', () => {
       ['--ink-3', '--surface'],
       ['--ink-3', '--bg-subtle'],
       ['--accent', '--bg'],
-      ['--accent', '--accent-soft'],
-      ['--accent', '--accent-tint'],
-      ['--bg', '--accent'], // text on the primary button
+      ['--accent-strong', '--bg'],
+      ['--accent-strong', '--accent-soft'],
+      ['--accent-strong', '--accent-tint'],
+      ['--on-accent', '--accent'], // text on the primary button
+      ['--on-accent', '--accent-hover'],
       ['--bg', '--ink'], // text on the HD badge and active chip
       ['--success-text', '--bg'],
       ['--success-text', '--success-soft'],
@@ -60,13 +62,14 @@ describe('dark theme tokens', () => {
 });
 
 describe('light theme tokens', () => {
-  it('keeps the accent readable (4.5:1) as text and as a button fill', () => {
+  it('keeps orange text and the text on orange fills readable (4.5:1)', () => {
     const pairs = [
-      ['--accent', '--bg'],
-      ['--accent', '--accent-soft'],
-      ['--accent', '--accent-tint'],
-      ['--accent-strong', '--bg'],
-      ['--bg', '--accent'], // text on the primary button
+      ['--accent-strong', '--bg'], // small orange text, borders and focus ring
+      ['--accent-strong', '--accent-soft'],
+      ['--accent-strong', '--accent-tint'],
+      ['--on-accent', '--accent'], // text on the primary button
+      ['--on-accent', '--accent-hover'],
+      ['--bg', '--ink'], // text on the HD badge and active chip
       ['--success-text', '--bg'],
       ['--warning-text', '--warning-soft'],
     ] as const;

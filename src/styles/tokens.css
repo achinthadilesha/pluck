@@ -1,8 +1,12 @@
 /* Pluck design tokens. Source: design/screens/Tokens.dc.html */
 :root {
   /* Color */
-  --accent: #C2410C;
-  --accent-strong: #9A3412;
+  /* Brand orange: fills and badges. Text on it is --on-accent (never white, 2.3:1). */
+  --accent: #FB923C;
+  --on-accent: #0E1116;
+  --accent-hover: #F97316;
+  /* Darker orange for small orange text, borders, focus rings and controls on light backgrounds. */
+  --accent-strong: #C2410C;
   --accent-soft: #FFEDD5;
   --accent-tint: #FFF7ED;
   --accent-border: #FED7AA;
@@ -97,7 +101,7 @@
   --shadow-menu: 0 10px 30px rgba(14, 17, 22, 0.25);
 
   /* Focus */
-  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-strong);
 }
 
 *:focus-visible {

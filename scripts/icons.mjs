@@ -22,7 +22,7 @@ const viewBox = (size) => {
 const svg = (size) => `
 <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${viewBox(size)}">
   <rect width="28" height="28" rx="8" fill="${token('accent')}"/>
-  <path d="M14 7v10m0 0l-4-4m4 4l4-4M9 21h10" stroke="${token('bg')}" stroke-width="2.2"
+  <path d="M14 7v10m0 0l-4-4m4 4l4-4M9 21h10" stroke="${token('on-accent')}" stroke-width="2.2"
     fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 

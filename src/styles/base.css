@@ -23,7 +23,7 @@ select {
 }
 
 .icon-check {
-  stroke: var(--bg);
+  stroke: var(--on-accent);
 }
 
 .logo-tile {
@@ -31,5 +31,5 @@ select {
 }
 
 .logo-glyph {
-  stroke: var(--bg);
+  stroke: var(--on-accent);
 }

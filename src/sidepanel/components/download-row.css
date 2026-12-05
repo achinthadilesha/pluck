@@ -58,7 +58,7 @@
 .row-bar-fill {
   height: 4px;
   border-radius: var(--radius-2xs);
-  background: var(--accent);
+  background: var(--accent-strong);
 }
 
 .row-percent {
