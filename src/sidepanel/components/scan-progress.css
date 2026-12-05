@@ -31,7 +31,7 @@
 .scan-bar-fill {
   height: 6px;
   border-radius: var(--radius-bar);
-  background: var(--accent);
+  background: var(--accent-strong);
 }
 
 .scan-caption {

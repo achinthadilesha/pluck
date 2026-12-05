@@ -159,7 +159,7 @@ Commands: `_execute_action` → `Alt+Shift+P`, `download-all` → `Alt+Shift+D`.
 
 ```css
 :root {
-  --accent: #C2410C; --accent-strong: #9A3412; --accent-soft: #FFEDD5; --accent-tint: #FFF7ED;
+  --accent: #FB923C; --on-accent: #0E1116; --accent-strong: #C2410C; --accent-soft: #FFEDD5; --accent-tint: #FFF7ED;
   --ink: #0E1116; --ink-2: #4A5260; --ink-3: #6B7280;
   --border: #E1E4E8; --divider: #EBEDF0; --surface: #F4F5F7; --bg: #FFFFFF; --bg-subtle: #FAFBFC;
   --success: #0E8A4F; --success-soft: #E6F4EC; --warning-text: #7A3E04; --warning-soft: #FFF6E8;
@@ -243,7 +243,7 @@ Decisions made while building M0–M7. Where this section and an earlier one dis
 - Messages are in one typed union in `shared/messages.ts`. Their shapes differ from §4 where the offscreen document and the hover button needed more.
 
 **Tokens (§8)**
-- Dark theme: `tokens-dark.css` overrides the color tokens under `prefers-color-scheme: dark`, for the side panel and options page only. The in-page hover button and highlight use `tokens.css` alone, so they look the same on every site. `--bg` is the text color on accent and ink fills, so those fills turn light in dark mode. Text pairs were checked for 4.5:1.
+- Dark theme: `tokens-dark.css` overrides the color tokens under `prefers-color-scheme: dark`, for the side panel and options page only. The in-page hover button and highlight use `tokens.css` alone, so they look the same on every site. `--on-accent` (near-black in both themes) is the text color on accent fills; `--bg` stays the text color on ink fills, which turn light in dark mode. Text pairs were checked for 4.5:1.
 - Tokens were added as screens needed them. `--success-text` is a slightly darker green for text on white, because `--success` is 4.4:1 and the minimum is 4.5:1.
 
 **Testing**

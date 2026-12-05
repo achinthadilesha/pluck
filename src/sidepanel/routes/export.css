@@ -43,7 +43,7 @@
 }
 
 .choice[aria-checked='true'] {
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
   background: var(--accent-tint);
 }
 
@@ -104,7 +104,7 @@
 .quality-slider {
   width: 100%;
   margin: 0;
-  accent-color: var(--accent);
+  accent-color: var(--accent-strong);
 }
 
 .quality-scale {
@@ -279,7 +279,7 @@
 .toggle input {
   width: 20px;
   height: 20px;
-  accent-color: var(--accent);
+  accent-color: var(--accent-strong);
 }
 
 .export-footer {
@@ -296,7 +296,7 @@
   border: 0;
   border-radius: var(--radius-lg);
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
   font-size: var(--fs-button);
   font-weight: 700;
   cursor: pointer;
@@ -318,5 +318,5 @@
 }
 
 .remember input {
-  accent-color: var(--accent);
+  accent-color: var(--accent-strong);
 }

@@ -252,7 +252,7 @@ test('outlines selected images on the page without moving anything', async ({
       const style = getComputedStyle(node);
       return `${style.outlineStyle} ${style.outlineWidth} ${style.outlineColor} ${style.outlineOffset}`;
     });
-  const accent = 'solid 3px rgb(194, 65, 12)';
+  const accent = 'solid 3px rgb(251, 146, 60)';
 
   await cards(panel).nth(0).click();
   await expect.poll(() => outline('#large')).toBe(`${accent} 2px`);

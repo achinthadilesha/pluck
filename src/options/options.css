@@ -172,7 +172,7 @@ body {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
-  accent-color: var(--accent);
+  accent-color: var(--accent-strong);
 }
 
 .field {
@@ -236,7 +236,7 @@ body {
 
 .quality-range {
   flex: 1;
-  accent-color: var(--accent);
+  accent-color: var(--accent-strong);
 }
 
 .quality-number {

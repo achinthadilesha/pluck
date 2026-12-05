@@ -94,7 +94,7 @@
 
 .comparison-row svg {
   flex-shrink: 0;
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .comparison-side {
@@ -218,7 +218,7 @@
   border: 0;
   border-radius: var(--radius-lg);
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
   font-size: var(--fs-button);
   font-weight: 700;
   cursor: pointer;

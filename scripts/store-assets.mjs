@@ -253,16 +253,16 @@ try {
   await tile.setContent(`<style>
     @font-face{font-family:SG;src:url(data:font/woff2;base64,${font('space-grotesk-latin-wght-normal.woff2')});font-weight:300 700}
     @font-face{font-family:IN;src:url(data:font/woff2;base64,${font('inter-latin-wght-normal.woff2')});font-weight:100 900}
-    *{box-sizing:border-box}body{margin:0;width:440px;height:280px;background:#C2410C;color:#fff;font-family:IN;position:relative;overflow:hidden}
+    *{box-sizing:border-box}body{margin:0;width:440px;height:280px;background:#FB923C;color:#0E1116;font-family:IN;position:relative;overflow:hidden}
     .brand{position:absolute;left:28px;top:26px;display:flex;align-items:center;gap:10px;font:700 22px SG}
     h1{position:absolute;left:28px;top:84px;margin:0;width:230px;font:700 30px/1.1 SG;letter-spacing:-.5px}
-    p{position:absolute;left:28px;bottom:26px;margin:0;font-size:13px;color:#ffe6d3;width:220px}
+    p{position:absolute;left:28px;bottom:26px;margin:0;font-size:13px;color:#3b1d08;width:220px}
     .stack{position:absolute;right:-18px;top:34px;width:190px}
     .stack div{position:relative;width:170px;height:113px;border-radius:10px;border:3px solid #fff;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.28);margin-bottom:-26px;background-size:cover}
     .stack div:nth-child(1){transform:rotate(5deg)}.stack div:nth-child(2){transform:rotate(-3deg) translateX(-26px)}.stack div:nth-child(3){transform:rotate(4deg)}
     .hd{position:absolute;left:8px;bottom:8px;background:#0E1116;color:#fff;font:700 10px IN;padding:3px 7px;border-radius:6px}
   </style>
-  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M14 7v10m0 0l-4-4m4 4l4-4M9 21h10" stroke="#C2410C" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pluck</div>
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#0E1116"/><path d="M14 7v10m0 0l-4-4m4 4l4-4M9 21h10" stroke="#FB923C" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pluck</div>
   <h1>Every image, at original size.</h1>
   <p>Save as PNG, JPEG or PDF. Runs entirely on your computer.</p>
   <div class="stack">

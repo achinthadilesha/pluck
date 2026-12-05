@@ -46,7 +46,7 @@
 
 .downloading-bar-fill {
   height: 8px;
-  background: var(--accent);
+  background: var(--accent-strong);
 }
 
 .downloading-status {
