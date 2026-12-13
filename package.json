@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "build:cloudflare": "astro build --site https://apps.dilesha.com"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -18,6 +19,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.173.1"
   }
 }
