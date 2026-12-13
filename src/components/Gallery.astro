@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import { shot } from '../data/shots';
+---
+
+<section class="section" id="look" aria-labelledby="look-title">
+  <div class="shell text-center" data-reveal>
+    <p class="kicker">A closer look</p>
+    <h2 id="look-title" class="headline">{site.gallery.title}</h2>
+  </div>
+  <div class="rail" tabindex="0" role="region" aria-label="Screenshots, scroll sideways">
+    {site.gallery.items.map((g) => (
+      <figure class="w-[min(86vw,720px)] flex-none snap-center">
+        <div class="window">
+          <Image
+            src={shot(g.shot)}
+            alt={g.alt}
+            widths={[640, 1280]}
+            sizes="(min-width: 800px) 720px, 86vw"
+          />
+        </div>
+        <figcaption class="mt-4 text-center text-[15px] text-soft">{g.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .rail {
+    display: flex;
+    gap: 28px;
+    overflow-x: auto;
+    padding: 56px max(20px, calc((100% - 720px) / 2)) 30px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    perspective: 1400px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view(inline)) {
+      .window {
+        animation: swing linear both;
+        animation-timeline: view(inline);
+      }
+    }
+  }
+  @keyframes swing {
+    0% {
+      transform: rotateY(28deg) scale(0.86);
+      opacity: 0.5;
+    }
+    40%,
+    60% {
+      transform: none;
+      opacity: 1;
+    }
+    100% {
+      transform: rotateY(-28deg) scale(0.86);
+      opacity: 0.5;
+    }
+  }
+</style>

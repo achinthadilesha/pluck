@@ -1,0 +1,52 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="shell">
+    <div class="mx-auto max-w-[720px] text-center" data-reveal>
+      <p class="kicker">Features</p>
+      <h2 id="features-title" class="headline">{site.features.title}</h2>
+    </div>
+    <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {site.features.items.map((f, i) => (
+        <li data-reveal style={`--i:${i % 3}`}>
+          <div class="card" data-tilt="9">
+            <span
+              class="ico grid size-13 place-items-center rounded-2xl bg-tint text-accent-text"
+              aria-hidden="true"
+            >
+              <svg
+                class="size-6.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d={f.icon} />
+              </svg>
+            </span>
+            <h3 class="mt-5 text-[22px]">{f.title}</h3>
+            <p class="mt-2.5 text-base text-soft">{f.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Layers at different depths, so the tilt has real parallax */
+  .ico {
+    transform: translateZ(40px);
+    transition: transform 0.45s var(--ease);
+  }
+  .card:hover .ico {
+    transform: translateZ(60px) rotate(-8deg) scale(1.08);
+  }
+  h3 {
+    transform: translateZ(28px);
+  }
+</style>

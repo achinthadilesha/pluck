@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import { shot } from '../data/shots';
+
+let n = 0;
+---
+
+<section class="pt-[clamp(56px,8vw,110px)] pb-[clamp(72px,10vw,130px)]">
+  <div class="shell max-w-[900px] text-center">
+    <p
+      class="rise inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-soft"
+      style="--i:0"
+    >
+      <span class="dot" aria-hidden="true"></span>{site.hero.badge}
+    </p>
+    <h1 class="mt-6">
+      {site.hero.lines.map((line) => (
+        <span class:list={['block', { accent: line.accent }]}>
+          {line.text.split(' ').map((w) => (
+            <Fragment>
+              <span class="word" style={`--i:${++n}`}>{w}</span>{' '}
+            </Fragment>
+          ))}
+        </span>
+      ))}
+    </h1>
+    <p class="rise lead mx-auto max-w-[660px]" style={`--i:${n + 2}`}>{site.hero.lead}</p>
+    <div class="rise mt-8 flex flex-wrap justify-center gap-3" style={`--i:${n + 3}`}>
+      <a class="btn btn-primary" href={site.storeUrl} data-magnet>Add to Chrome, free</a>
+      <a class="btn btn-ghost" href="#how" data-magnet>See how it works</a>
+    </div>
+    <p class="rise mt-4 text-sm text-soft" style={`--i:${n + 4}`}>{site.hero.note}</p>
+  </div>
+
+  <div class="stage shell relative mt-[clamp(48px,7vw,90px)] max-w-[960px]!" data-stage>
+    <div class="flatten">
+      <div class="window main" data-tilt="6">
+        <div class="bar" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+        <Image
+          src={shot(site.hero.shot)}
+          alt={site.hero.alt}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1000px) 960px, 94vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+    {site.hero.chips.map((c, i) => (
+      <span class={`chip c${i}`} aria-hidden="true">{c}</span>
+    ))}
+  </div>
+</section>
+
+<style>
+  h1 {
+    font-size: clamp(46px, 8.4vw, 100px);
+    line-height: 0.98;
+    perspective: 900px;
+  }
+  .word {
+    display: inline-block;
+    transform-origin: 50% 100%;
+    animation: flip 1s var(--ease) both;
+    animation-delay: calc(var(--i) * 75ms);
+  }
+  .accent .word {
+    color: var(--accent-text);
+  }
+  .rise {
+    animation: rise 1s var(--ease) both;
+    animation-delay: calc(var(--i) * 75ms);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: blink 1.8s ease-in-out infinite;
+  }
+  .stage {
+    perspective: 1400px;
+  }
+  .main {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s var(--ease);
+  }
+  .chip {
+    position: absolute;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.5);
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    translate: calc(var(--px, 0) * var(--d)) calc(var(--py, 0) * var(--d));
+    transition: translate 0.5s var(--ease);
+    animation: float 7s ease-in-out infinite;
+  }
+  .c0 {
+    --d: 60px;
+    left: -3%;
+    top: 18%;
+  }
+  .c1 {
+    --d: -46px;
+    right: -3%;
+    top: 40%;
+    animation-delay: -2.3s;
+  }
+  .c2 {
+    --d: 80px;
+    left: 7%;
+    bottom: -18px;
+    animation-delay: -4.6s;
+  }
+  @media (max-width: 700px) {
+    .chip {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* The screenshot starts laid back and stands up as it scrolls into view */
+      .flatten {
+        animation: stand linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+        transform-origin: 50% 0;
+      }
+    }
+  }
+  @keyframes stand {
+    from {
+      transform: rotateX(28deg) scale(0.92);
+    }
+  }
+  @keyframes flip {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em) rotateX(-70deg);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+import { site, url } from '../data/site';
+---
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="shell">
+    <div
+      class="finale relative isolate overflow-hidden rounded-[36px] border border-line px-6 py-[clamp(56px,9vw,120px)] text-center"
+      data-reveal
+    >
+      <div class="rings" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+      <h2 id="cta-title" class="headline">{site.finale.title}</h2>
+      <p class="lead">{site.finale.text}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a class="btn btn-primary" href={site.storeUrl} data-magnet>Add to Chrome</a>
+        <a class="btn btn-ghost" href={url('privacy.html')} data-magnet>Privacy policy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .finale {
+    background: radial-gradient(80% 120% at 50% 0%, var(--glow), transparent 70%), var(--surface);
+  }
+  .rings {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    perspective: 700px;
+  }
+  .rings i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 560px;
+    height: 560px;
+    margin: -280px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0.22;
+    animation: spin 18s linear infinite;
+  }
+  .rings i:nth-child(2) {
+    animation-duration: 24s;
+    animation-delay: -8s;
+  }
+  .rings i:nth-child(3) {
+    animation-duration: 32s;
+    animation-delay: -20s;
+  }
+  @keyframes spin {
+    from {
+      transform: rotateX(72deg) rotateZ(0deg) rotateY(14deg);
+    }
+    to {
+      transform: rotateX(72deg) rotateZ(360deg) rotateY(14deg);
+    }
+  }
+</style>

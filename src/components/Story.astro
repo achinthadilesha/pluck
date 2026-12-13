@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import { shot } from '../data/shots';
+---
+
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="shell">
+    <div class="mx-auto max-w-[720px] text-center" data-reveal>
+      <p class="kicker">How it works</p>
+      <h2 id="how-title" class="headline">{site.story.title}</h2>
+    </div>
+    <div class="mt-10 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+      <ol>
+        {site.story.steps.map((s, i) => (
+          <li class="py-8 lg:flex lg:min-h-[62vh] lg:flex-col lg:justify-center" data-step>
+            <span class="font-mono text-sm text-accent-text">0{i + 1}</span>
+            <h3 class="mt-2.5 text-[clamp(26px,3vw,36px)]">{s.title}</h3>
+            <p class="mt-3.5 text-soft">{s.text}</p>
+            <div class="window mt-6 lg:hidden">
+              <Image src={shot(s.shot)} alt={s.alt} widths={[480, 800]} sizes="92vw" />
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="max-lg:hidden" aria-hidden="true">
+        <div class="deck">
+          {site.story.steps.map((s) => (
+            <div class="window" data-frame>
+              <div class="bar">
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+              <Image src={shot(s.shot)} alt="" widths={[640, 1280]} sizes="640px" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The active step gets an accent rule that grows beside it */
+  @media (min-width: 64rem) {
+    li {
+      position: relative;
+      padding-left: 26px;
+    }
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transition: transform 0.6s var(--ease);
+    }
+    li[data-on]::before {
+      transform: scaleY(1);
+    }
+  }
+  .deck {
+    position: sticky;
+    top: calc(50vh - 220px);
+    display: grid;
+    perspective: 1400px;
+  }
+  .deck > * {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translate3d(0, 50px, -160px) rotateX(-14deg);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.9s var(--ease);
+  }
+  .deck > [data-on] {
+    opacity: 1;
+    transform: rotateY(-6deg);
+  }
+</style>

@@ -1,0 +1,45 @@
+/* Fonts are served by this site; nothing is loaded from a font service. */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  --ff-display: 'Space Grotesk', system-ui, sans-serif;
+  --ff-body: 'Inter', system-ui, sans-serif;
+  --ff-mono: ui-monospace, 'Cascadia Code', Menlo, monospace;
+
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --tint: #fff1e2;
+  --ink: #0e1116;
+  --soft: #4b5262;
+  --line: #e1e4e8;
+  --line-strong: #c4cad3;
+  --accent: #fb923c;
+  --accent-text: #b4400c;
+  --on-accent: #0e1116;
+  --glow: rgb(251 146 60 / 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #161a21;
+    --tint: #2a1d12;
+    --ink: #f2f4f7;
+    --soft: #a7aebc;
+    --line: #262c36;
+    --line-strong: #3d4553;
+    --accent-text: #fdab68;
+    --glow: rgb(251 146 60 / 0.17);
+  }
+}

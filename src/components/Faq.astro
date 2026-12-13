@@ -1,0 +1,54 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="shell max-w-[760px]!">
+    <div class="text-center" data-reveal>
+      <p class="kicker">Questions</p>
+      <h2 id="faq-title" class="headline">Good to know</h2>
+    </div>
+    <div class="mt-12 grid gap-3">
+      {site.faq.map(([q, a], i) => (
+        <div data-reveal style={`--i:${i}`}>
+          <details
+            class="rounded-2xl border border-line bg-surface transition-colors open:border-line-strong hover:border-line-strong"
+            name="faq"
+          >
+            <summary class="flex justify-between gap-4 px-6 py-5 font-semibold">{q}</summary>
+            <p class="px-6 pb-5 text-base text-soft">{a}</p>
+          </details>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-size: 24px;
+    line-height: 1;
+    color: var(--accent-text);
+    transition: rotate 0.35s var(--ease);
+  }
+  details[open] summary::after {
+    rotate: 45deg;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.45s var(--ease),
+      content-visibility 0.45s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+</style>

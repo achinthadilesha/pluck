@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Legal from '../components/Legal.astro';
+import html from '../legal/privacy.html?raw';
+---
+
+<Base
+  title="Privacy policy — Pluck"
+  description="Pluck does not collect, store or transmit any personal data. Everything happens locally in your browser."
+  page="privacy.html"
+>
+  <Legal html={html} />
+</Base>
