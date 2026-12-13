@@ -12,7 +12,7 @@ export const site = {
   logo: 'icon-48.png',
   ogImage: 'og-image.jpg',
   email: 'apps@dilesha.com',
-  copyright: '© 2026 Pluck',
+  copyright: '© 2026 Achintha Dilesha',
   nav: [
     { label: 'Features', href: '#features' },
     { label: 'How it works', href: '#how' },
