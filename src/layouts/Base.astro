@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import font0 from '../assets/fonts/space-grotesk-latin-wght-normal.woff2?url';
+import font1 from '../assets/fonts/inter-latin-wght-normal.woff2?url';
 import { site, url } from '../data/site';
 
 interface Props {
@@ -22,6 +24,8 @@ const image = new URL(url(site.ogImage), Astro.site).href;
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content={site.themeColor} />
+    <link rel="preload" href={font0} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={font1} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url(site.icon)} />
     <meta property="og:type" content="website" />

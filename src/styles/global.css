@@ -76,6 +76,9 @@
   }
   .section {
     padding-block: clamp(72px, 10vw, 140px);
+    /* Off-screen sections are not laid out or animated until they are near */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
   }
   .kicker {
     font-family: var(--ff-mono);
